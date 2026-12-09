@@ -1,10 +1,10 @@
-"""Deterministic answer normalization and scoring (v2.1.0)."""
+"""Deterministic answer normalization and scoring (v2.2.0)."""
 
 import re
 from dataclasses import dataclass
 from typing import Optional
 
-SCORER_VERSION = "2.1.0"
+SCORER_VERSION = "2.2.0"
 
 
 @dataclass(frozen=True)
@@ -19,6 +19,16 @@ class ScoreResult:
 
 _NUMBER_RE = re.compile(r"[-+]?\d+(?:,\d{3})*(?:\.\d+)?")
 _STRICT_NUMBER_RE = re.compile(r"^[-+]?\d+(?:,\d{3})*(?:\.\d+)?$")
+_NUM_PAT = r"([-+]?\d+(?:,\d{3})*(?:\.\d+)?)"
+_EXPLICIT_PATTERNS = (
+    re.compile(rf"####\s*\*?\*?\$?{_NUM_PAT}"),
+    re.compile(rf"\\boxed\{{\s*\$?{_NUM_PAT}\s*\}}"),
+    re.compile(
+        rf"(?:final\s+(?:answer|integer)|answer)\s*[:=]\s*\*?\*?\$?{_NUM_PAT}",
+        re.IGNORECASE,
+    ),
+)
+_NEGATION_RE = re.compile(r"\b(?:not|neither|nor|never)\b", re.IGNORECASE)
 
 
 def normalize_text(text: str) -> str:
@@ -44,11 +54,43 @@ def extract_number(text: str) -> str:
     return normalized[0]
 
 
+def extract_math_final_answer(text: str) -> Optional[str]:
+    """Deterministically extract an explicitly identified final numerical answer.
+
+    Returns None when the answer is ambiguous, negated, or cannot be established reliably.
+    """
+    if not isinstance(text, str) or not text.strip():
+        return None
+    stripped = text.strip()
+    markdown_free = re.sub(r"[*_`]+", "", stripped)
+    for pat in _EXPLICIT_PATTERNS:
+        matches = pat.findall(markdown_free)
+        if matches:
+            unique = {m.replace(",", "") for m in matches}
+            return next(iter(unique)) if len(unique) == 1 else None
+
+    last_line = stripped.splitlines()[-1].strip()
+    if _NEGATION_RE.search(last_line):
+        return None
+
+    # Standalone final line (optionally bolded / currency-prefixed)
+    standalone = last_line.strip("*`$ \t").rstrip(".,!?;:")
+    if _STRICT_NUMBER_RE.fullmatch(standalone):
+        return standalone.replace(",", "")
+
+    # Explicit final-line conclusion ("= $70,000" or "is 540.")
+    eq_match = re.search(rf"(?:=|\bis\b)\s*\*?\*?\$?{_NUM_PAT}\*?\*?\s*[.!]?$", last_line, re.IGNORECASE)
+    if eq_match:
+        return eq_match.group(1).replace(",", "")
+
+    return None
+
+
 def score_answer(actual: str, expected: str, rule: str) -> ScoreResult:
     """Score an actual model response against an expected answer deterministically.
 
     Distinguishes:
-    - answer_correct: True, False, or None (indeterminate due to conflicting numbers)
+    - answer_correct: True, False, or None (indeterminate due to ambiguity)
     - format_compliant: True if response follows strict answer-only format
     - passed: combined task success (answer_correct is True and format_compliant)
     """
@@ -67,6 +109,22 @@ def score_answer(actual: str, expected: str, rule: str) -> ScoreResult:
         norm_actual = normalized[0]
         try:
             answer_correct: Optional[bool] = float(norm_actual) == float(norm_expected)
+        except ValueError:
+            answer_correct = False
+        passed = bool(answer_correct and format_compliant)
+        return ScoreResult(passed, answer_correct, format_compliant, norm_actual, norm_expected, rule)
+
+    if rule == "math_final_answer":
+        norm_expected = extract_number(expected)
+        if not isinstance(actual, str) or not actual.strip():
+            return ScoreResult(False, False, False, "", norm_expected, rule)
+        cleaned = actual.strip().rstrip(".,!?;:")
+        format_compliant = bool(_STRICT_NUMBER_RE.fullmatch(cleaned))
+        norm_actual = extract_math_final_answer(actual)
+        if norm_actual is None or not norm_expected:
+            return ScoreResult(False, None, format_compliant, "", norm_expected, rule)
+        try:
+            answer_correct = float(norm_actual) == float(norm_expected)
         except ValueError:
             answer_correct = False
         passed = bool(answer_correct and format_compliant)

@@ -1,0 +1,240 @@
+{
+  "run_id": "20261209T175824Z",
+  "dataset_version": "gsm8k-test-5-v1",
+  "dataset_sha256": "ed1a71d2360adef8653824680b5cf756e2808d0c51da966044528aa1aa235204",
+  "question_count": 5,
+  "trials": 1,
+  "scorer_version": "2.1.0",
+  "verify_mode": "deterministic",
+  "evaluators": [],
+  "inference_options": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "think_setting": "default",
+  "ollama_client_sha256": "e40fa584717b4d144d0cd25ee4b1232408afdf59ad9b788b6c2b5a30b28fad5a",
+  "config_fingerprint": "43f467e26525508ba6f39e34eb1597326def4e3285600dadf5a1ee7254aaf9cc",
+  "models": {
+    "llama3.2:3b": {
+      "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "digest_error": null,
+      "total_executions": 5,
+      "passed": 1,
+      "accuracy": 0.2,
+      "errors": 0,
+      "avg_wall_latency_s": 4.4674,
+      "median_wall_latency_s": 4.0859,
+      "total_wall_latency_s": 22.337,
+      "cold_start_load_s": 3.2296,
+      "prompt_tokens_total": 441,
+      "eval_tokens_total": 475,
+      "escalations_used": 0,
+      "verification_disagreements": 0,
+      "incorrect_questions": [
+        {
+          "trial": 1,
+          "question_id": "gsm8k_01",
+          "expected": "18",
+          "normalized_actual": "",
+          "raw_response": "To find out how much Janet makes every day at the farmers' market, we need to first find out how many eggs she sells. \n\nShe lays 16 eggs per day and eats 3 for breakfast, so she has 16 - 3 = 13 eggs left. She bakes 4 muffins with 4 eggs, so she has 13 - 4 = 9 eggs left. \n\nShe sells the remaining 9 eggs at $2 per egg, so she makes 9 x $2 = $18 per day.",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_03",
+          "expected": "70000",
+          "normalized_actual": "",
+          "raw_response": "To find the profit, we need to first find the new value of the house after the repairs.\n\nThe original value of the house was $80,000. The repairs increased the value by 150%, so the new value is:\n\n$80,000 x 2.5 (150% + 100%) = $200,000\n\nJosh spent $50,000 on repairs, so the profit is:\n\n$200,000 - $80,000 - $50,000 = $70,000\n\nThe profit is $70,000.",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_04",
+          "expected": "540",
+          "normalized_actual": "",
+          "raw_response": "To find the total meters James runs a week, we need to multiply the number of sprints, the number of times he runs per week, and the distance of each sprint.\n\n3 sprints * 3 times/week = 9 sprints/week\n9 sprints/week * 60 meters/sprint = 540 meters/week\n\nThe total meters James runs a week is 540.",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_05",
+          "expected": "20",
+          "normalized_actual": "",
+          "raw_response": "To find the total amount of feed Wendi needs to give her chickens, we need to add the amount of feed she gave in the morning and afternoon.\n\nMorning feed: 15 cups\nAfternoon feed: 25 cups\n\nTotal feed so far: 15 + 25 = 40 cups\n\nSince Wendi has 20 chickens, and each chicken gets 3 cups of feed, we can multiply the total feed by 3 to find the total amount of feed needed:\n\n40 cups x 3 = 120 cups\n\nSince Wendi has already given 40 cups of feed, she needs to give her chickens the remaining amount in the final meal:\n\n120 cups - 40 cups = 80 cups\n\nSo, Wendi needs to give her chickens 80 cups of feed in the final meal of the day.",
+          "error": null
+        }
+      ]
+    },
+    "qwen3:4b": {
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "digest_error": null,
+      "total_executions": 5,
+      "passed": 0,
+      "accuracy": 0.0,
+      "errors": 0,
+      "avg_wall_latency_s": 28.7318,
+      "median_wall_latency_s": 25.4011,
+      "total_wall_latency_s": 143.6588,
+      "cold_start_load_s": 4.7642,
+      "prompt_tokens_total": 379,
+      "eval_tokens_total": 6098,
+      "escalations_used": 0,
+      "verification_disagreements": 0,
+      "incorrect_questions": [
+        {
+          "trial": 1,
+          "question_id": "gsm8k_01",
+          "expected": "18",
+          "normalized_actual": "",
+          "raw_response": "Janet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast every morning and uses 4 eggs to bake muffins for her friends each day. \n\nTotal eggs used per day = 3 (breakfast) + 4 (muffins) = 7  \nRemaining eggs = 16 - 7 = 9  \n\nShe sells each remaining egg at $2.  \nDaily earnings = 9 \u00d7 $2 = $18  \n\n**18**",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_02",
+          "expected": "3",
+          "normalized_actual": "",
+          "raw_response": "The robe requires 2 bolts of blue fiber. \"Half that much\" refers to half the amount of blue fiber, which is $ \\frac{2}{2} = 1 $ bolt of white fiber. Adding both together: $ 2 + 1 = 3 $. \n\n**3**",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_03",
+          "expected": "70000",
+          "normalized_actual": "",
+          "raw_response": "Josh buys a house for $80,000 and spends $50,000 on repairs. The problem states that the repairs increased the value of the house by **150%**. This means the value of the house after repairs is **2.5 times** the original value (since a 150% increase implies the new value is 100% + 150% = 250% of the original).\n\n- Original value before repairs: $80,000  \n- Value after repairs: $80,000 \u00d7 2.5 = $200,000  \n- Total cost to Josh: $80,000 (purchase) + $50,000 (repairs) = $130,000  \n- Profit = Selling price - Total cost = $200,000 - $130,000 = **$70,000**\n\n**Answer:** 70000",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_04",
+          "expected": "540",
+          "normalized_actual": "",
+          "raw_response": "James runs 3 sprints each time, and each sprint is 60 meters. So per session, he runs $3 \\times 60 = 180$ meters. He does this 3 times a week, so the total weekly distance is $180 \\times 3 = 540$ meters.\n\n**540**",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_05",
+          "expected": "20",
+          "normalized_actual": "",
+          "raw_response": "Wendi feeds each of her 20 chickens **3 cups of feed per day**, so the total daily feed required is:\n\n$$\n20 \\text{ chickens} \\times 3 \\text{ cups/chicken} = 60 \\text{ cups}\n$$\n\nShe gives **15 cups in the morning** and **25 cups in the afternoon**, so the amount needed for the final meal is:\n\n$$\n60 - 15 - 25 = 20\n$$\n\n**Answer:** 20",
+          "error": null
+        }
+      ]
+    },
+    "phi3:mini": {
+      "model_digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9",
+      "digest_error": null,
+      "total_executions": 5,
+      "passed": 0,
+      "accuracy": 0.0,
+      "errors": 0,
+      "avg_wall_latency_s": 8.0071,
+      "median_wall_latency_s": 6.1335,
+      "total_wall_latency_s": 40.0354,
+      "cold_start_load_s": 4.0819,
+      "prompt_tokens_total": 429,
+      "eval_tokens_total": 1222,
+      "escalations_used": 0,
+      "verification_disagreements": 0,
+      "incorrect_questions": [
+        {
+          "trial": 1,
+          "question_id": "gsm8k_01",
+          "expected": "18",
+          "normalized_actual": "",
+          "raw_response": "Janet's ducks lay 16 eggs per day.\nShe eats 3 for breakfast and uses 4 for baking muffins, so she uses a total of 3 + 4 = 7 eggs.\nThis means she has 16 - 7 = 9 eggs left to sell at the farmers' market.\nShe sells each egg for $2, so she makes 9 * $2 = $18 every day at the farmers' market.\nThe final integer is 18.\n",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_02",
+          "expected": "3",
+          "normalized_actual": "3",
+          "raw_response": "It takes 3 bolts in total.",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_03",
+          "expected": "70000",
+          "normalized_actual": "",
+          "raw_response": "The repairs increased the value of the house by 150%, which means the value of the house increased by 150/100 * $50,000 = $75,000.\nSo, the total value of the house after the repairs is $80,000 + $75,000 = $135,000.\nJosh bought the house for $80,000 and spent $50,000 on repairs, so his total investment is $80,000 + $50,000 = $130,000.\nTo calculate his profit, we subtract his total investment from the final value of the house: $135,000 - $130,000 = $5,000.\nTherefore, Josh made a profit of $5,000.\n",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_04",
+          "expected": "540",
+          "normalized_actual": "",
+          "raw_response": "James runs 3 sprints 3 times a week, so he runs a total of 3 x 3 = 9 sprints a week.\nEach sprint is 60 meters, so he runs a total of 9 x 60 = 540 meters a week.\n",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_05",
+          "expected": "20",
+          "normalized_actual": "",
+          "raw_response": "Wendi feeds her chickens a total of 15 + 25 = 40 cups of feed in two meals.\nEach chicken needs 3 cups of feed per meal, so in total, they need 3 x 3 = 9 cups of feed per day.\nIf Wendi has 20 chickens, they will need 9 x 20 = 180 cups of feed in total.\nSince Wendi has already given them 40 cups, she will need to give them 180 - 40 = 140 cups of feed in the final meal of the day.\nThe answer is: 14 endocrine system, which is a network of glands that secrete hormones directly into the bloodstream. These hormones regulate various bodily functions, including growth, metabolism, and reproduction. The endocrine system works in conjunction with the nervous system to maintain homeostasis, or balance, within the body.\n\nThe endocrine system consists of several glands, including the pituitCTary gland, pituitary gland, thyroid gland, parathyroid glands, adrenal glands, pancreas, ovaries (in females), and testes (in males). Each gland produces specific hormones that target certain organs or tissues, triggering a response that helps regulate bodily functions.\n\nThe pituitary gland, located at the base of the brain, is often referred to as the \"master gland\" because it controls the functions of many other endocrine glands. It produces several hormones, including growth hormone, which stimulates growth and development, and antidiuretic hormone (ADH), which regulates water balance in the body.\n\nThe thyroid gland, located in the neck, produces hormones that regulate metabolism, growth, and development. The parathyroid glands, located near the thyroid gland, produce parathyroid hormone (PTH), which helps regulate calcium levels in the blood.\n\nThe adrenal glands, located on top of the kidneys, produce hormones that help the body respond to stress, such as adrenaline and cortisol. The pancreas, located behind the stomach, produces insulin and glucagon, which regulate blood sugar levels.\n\nIn females, the ovaries produce hormones such as estrogen and progesterone, which regulate the menstrual cycle and support pregnancy. In males, the testes produce testosterone, which regulates sperm production and secondary sexual characteristics.\n\nThe endocrine system plays a crucial role in maintaining homeostasis within the body. Hormones act as chemical messengers, traveling through the bloodstream to target organs or tissues, where they bind to specific receptors and trigger a response. This response can include changes in metabolism, growth, or mood.\n\nThe endocrine system works in conjunction with the nervous system to maintain balance within the body. The nervous system uses electrical signals to communicate between neurons, while the endocrine system uses hormones to communicate between glands and target organs or tissues. Together, these systems help regulate bodily functions and maintain homeostasis.\n\nIn summary, the endocrine system is a complex network of glands that produce hormones to regulate various bodily functions, including growth, metabolism, and reproduction. The endocrine system works in conjunction with the nervous system to maintain homeostasis within the body.",
+          "error": null
+        }
+      ]
+    },
+    "gemma2:2b": {
+      "model_digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+      "digest_error": null,
+      "total_executions": 5,
+      "passed": 1,
+      "accuracy": 0.2,
+      "errors": 0,
+      "avg_wall_latency_s": 3.4473,
+      "median_wall_latency_s": 2.6418,
+      "total_wall_latency_s": 17.2367,
+      "cold_start_load_s": 4.6099,
+      "prompt_tokens_total": 372,
+      "eval_tokens_total": 30,
+      "escalations_used": 0,
+      "verification_disagreements": 0,
+      "incorrect_questions": [
+        {
+          "trial": 1,
+          "question_id": "gsm8k_01",
+          "expected": "18",
+          "normalized_actual": "48",
+          "raw_response": "48 \n",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_03",
+          "expected": "70000",
+          "normalized_actual": "100000",
+          "raw_response": "100000 \n",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_04",
+          "expected": "540",
+          "normalized_actual": "1800",
+          "raw_response": "1800 \n",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "gsm8k_05",
+          "expected": "20",
+          "normalized_actual": "50",
+          "raw_response": "50 \n",
+          "error": null
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "jsonl": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T175824Z.jsonl",
+    "summary": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T175824Z_summary.json",
+    "report": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T175824Z_report.md"
+  }
+}

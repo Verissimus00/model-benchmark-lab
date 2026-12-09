@@ -139,6 +139,40 @@ class TestScorer(unittest.TestCase):
         self.assertEqual(extract_number("22 or 408"), "")
         self.assertEqual(extract_number(None), "")  # type: ignore[arg-type]
 
+    def test_math_final_answer_synthetic_cases(self):
+        # Explicit markers + Markdown + currency
+        r1 = score_answer("Step 1: 3*4=12.\n**18**", "18", "math_final_answer")
+        self.assertTrue(r1.answer_correct)
+        self.assertFalse(r1.format_compliant)
+        self.assertFalse(r1.passed)
+
+        r2 = score_answer("Total is $70,000.", "70000", "math_final_answer")
+        self.assertTrue(r2.answer_correct)
+        self.assertFalse(r2.format_compliant)
+
+        r3 = score_answer("#### 18", "18", "math_final_answer")
+        self.assertTrue(r3.answer_correct)
+
+        r4 = score_answer(r"\boxed{18}", "18", "math_final_answer")
+        self.assertTrue(r4.answer_correct)
+
+        # Negation / conflicting / ambiguous -> indeterminate (None)
+        r_neg = score_answer("The answer is not 18.", "18", "math_final_answer")
+        self.assertIsNone(r_neg.answer_correct)
+        self.assertFalse(r_neg.passed)
+
+        r_conf = score_answer("It could be 10 or 20.", "10", "math_final_answer")
+        self.assertIsNone(r_conf.answer_correct)
+
+        r_corr = score_answer("Wait, not 10, Final Answer: 18", "18", "math_final_answer")
+        self.assertTrue(r_corr.answer_correct)
+
+        # General Markdown-wrapped labels with unseen numbers
+        r_md1 = score_answer("Work...\n**Answer:** 42", "42", "math_final_answer")
+        self.assertTrue(r_md1.answer_correct)
+        r_md2 = score_answer("Work...\n**Final Answer:** -7.5", "-7.5", "math_final_answer")
+        self.assertTrue(r_md2.answer_correct)
+
 
 class TestBridgeRunnerAndReport(unittest.TestCase):
     def test_bridge_exports(self):

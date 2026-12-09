@@ -29,3 +29,16 @@
 - **Run ID**: `20261209T151913Z` (controlled synthetic candidate `"10 or 20"` for `llama3.2:3b` on `q01`, `expected="408"` → deterministic `answer_correct=None` indeterminate; escalated to 3 live evaluators).
 - **Results**: `escalated=True`, `consensus_status=unanimous_incorrect`, `disagreement=False`, `ev_latency=85.4887 s`, `303` prompt / `3129` eval tokens (`qwen3:4b`: `incorrect` `71.3832 s`; `phi3:mini`: `incorrect` `6.8557 s`; `gemma2:2b`: `incorrect` `7.2498 s`).
 - **Scope note**: This demonstrates software functionality of the adaptive escalation pathway; evaluator reliability across broader datasets remains unverified.
+
+## 2026-12-09 — First External Benchmark Experiment (GSM8K Held-Out 5-Question Sample)
+- **Dataset**: `data/gsm8k_sample_5.json` (`gsm8k-test-5-v1`, SHA-256 `ed1a71d2360adef8653824680b5cf756e2808d0c51da966044528aa1aa235204`), from `https://huggingface.co/datasets/openai/gsm8k` (`main/test[0:5]`).
+- **Run ID**: `20261209T175824Z` (4 models × 5 questions × 1 trial = 20 calls, `deterministic`, `3m 52s`):
+  - `llama3.2:3b`: `1/5` (`20.00%`), `format_compliant: 1/5`, `22.3370 s` (`475` eval tokens).
+  - `qwen3:4b`: `0/5` (`0.00%`), `format_compliant: 0/5`, `143.6588 s` (`6098` eval tokens).
+  - `phi3:mini`: `0/5` (`0.00%`, `answer_correct: 1/5`), `format_compliant: 0/5`, `40.0354 s` (`1222` eval tokens).
+  - `gemma2:2b`: `1/5` (`20.00%`), `format_compliant: 5/5`, `17.2367 s` (`30` eval tokens).
+- **Retrospective manual inspection** (read-only, separate from automated `scorer.py` v2.1.0):
+  - `qwen3:4b`: **5/5 (100%)** mathematically correct (`**18**`, `**3**`, `**Answer:** 70000`, `**540**`, `**Answer:** 20`), `0/5` format-compliant.
+  - `llama3.2:3b`: **4/5 (80%)** mathematically correct (`gsm8k_05` wrong: `80` vs `20`), `1/5` format-compliant.
+  - `phi3:mini`: **3/5 (60%)** mathematically correct (`gsm8k_03` wrong: `$5,000`; `gsm8k_05` off-topic), `0/5` format-compliant.
+  - `gemma2:2b`: **1/5 (20%)** mathematically correct, `5/5` format-compliant.
