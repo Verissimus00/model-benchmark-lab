@@ -1,0 +1,54 @@
+{
+  "run_id": "20261209T151112Z",
+  "dataset_version": "synthetic-1",
+  "dataset_sha256": "430b1e3806677e11ccd62a72a23bd367d9f3773df4cfaf8058be8be92e77ad72",
+  "question_count": 1,
+  "trials": 1,
+  "scorer_version": "2.1.0",
+  "verify_mode": "adaptive",
+  "evaluators": [
+    "qwen3:4b",
+    "phi3:mini",
+    "gemma2:2b"
+  ],
+  "inference_options": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "think_setting": "default",
+  "ollama_client_sha256": "e40fa584717b4d144d0cd25ee4b1232408afdf59ad9b788b6c2b5a30b28fad5a",
+  "config_fingerprint": "21a3b0e14f0b2e180e1851a8583250e53c8360e64a6a37355d686bb5c38468f8",
+  "models": {
+    "llama3.2:3b": {
+      "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "digest_error": null,
+      "total_executions": 1,
+      "passed": 0,
+      "accuracy": 0.0,
+      "errors": 0,
+      "avg_wall_latency_s": 4.5931,
+      "median_wall_latency_s": 4.5931,
+      "total_wall_latency_s": 4.5931,
+      "cold_start_load_s": 2.1341,
+      "prompt_tokens_total": 36,
+      "eval_tokens_total": 8,
+      "escalations_used": 0,
+      "verification_disagreements": 0,
+      "incorrect_questions": [
+        {
+          "trial": 1,
+          "question_id": "syn01",
+          "expected": "10",
+          "normalized_actual": "",
+          "raw_response": "I can't fulfill that request.",
+          "error": null
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "jsonl": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T151112Z.jsonl",
+    "summary": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T151112Z_summary.json",
+    "report": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T151112Z_report.md"
+  }
+}

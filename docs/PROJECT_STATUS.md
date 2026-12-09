@@ -1,7 +1,8 @@
 # Project Status — Project 11 (Branch 11A)
 
-- **Current Checkpoint**: Project 11A — Hybrid Verification Extension Step 2 Complete (Pending Live 3-Model Provisioning)
-- **Status**: Core benchmarking engine (`13b0597`) and hybrid verification extension (`verifier.py`, 16/16 simulated tests) verified. Live 3-model independent verification is **blocked** until a 3rd distinct model is authorized/provisioned.
+- **Current Checkpoint**: Project 11A — Live Hybrid Verification Acceptance Complete
+- **Status**: Core benchmarking engine (`13b0597`), hybrid verification extension (`5d9ba17`), 16/16 regression tests, and live 3-model independent verification (`20261209T150430Z`) verified.
+- **Installed Ollama Models**: `llama3.2:3b`, `qwen3:4b`, `phi3:mini` (2.2 GB), `gemma2:2b` (1.6 GB).
 
 ## Verified Environment
 - **Python**: `3.13` (`C:\Users\Owner\AppData\Local\Programs\Python\Python313\python.exe`; invoke via `py -3.13` because `python` on `PATH` resolves to Python 3.8).

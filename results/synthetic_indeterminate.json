@@ -1,0 +1,12 @@
+{
+  "dataset_version": "synthetic-1",
+  "questions": [
+    {
+      "id": "syn01",
+      "category": "synthetic",
+      "prompt": "Reply with the exact text: 10 or 20",
+      "expected": "10",
+      "rule": "numeric_match"
+    }
+  ]
+}

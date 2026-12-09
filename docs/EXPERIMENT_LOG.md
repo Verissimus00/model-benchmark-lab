@@ -17,4 +17,10 @@
 
 ## 2026-12-09 — Hybrid Verification Extension (Step 2)
 - **Implementation**: Added `src/benchmark_lab/verifier.py` (`deterministic`, `independent`, `adaptive`) with fail-closed 3-evaluator validation, isolated prompts, JSON verdict parsing, and `max_escalations` cap.
-- **Verification**: `16/16` unit/regression tests passed (`0.079s`) using `_HybridFakeClient`. Live 3-model verification deferred/blocked because only 2 local models (`llama3.2:3b`, `qwen3:4b`) are installed.
+- **Verification**: `16/16` unit/regression tests passed (`0.079s`) using `_HybridFakeClient`.
+
+## 2026-12-09 — Live Hybrid Verification Acceptance
+- **Model provisioning**: Pulled `phi3:mini` (2.2 GB) and `gemma2:2b` (1.6 GB); retained `llama3.2:3b` and `qwen3:4b`.
+- **Deterministic (`20261209T150420Z`, `--models llama3.2:3b --limit 1`)**: `passed=True`, `escalated=False`.
+- **Independent (`20261209T150430Z`, `--models llama3.2:3b --limit 1 --evaluators qwen3:4b phi3:mini gemma2:2b`)**: `escalated=True`, `consensus=unanimous_correct`, `disagreement=False`, `ev_latency=207.1745 s`, `294` prompt / `1729` eval tokens (`qwen3:4b` 39.6846s, `phi3:mini` 86.8654s, `gemma2:2b` 80.6245s).
+- **Adaptive (`20261209T151112Z`, `synthetic_indeterminate.json`)**: `escalated=False`, `answer_correct=False` (`llama3.2:3b` returned a single number, so deterministic scoring resolved without escalation).
