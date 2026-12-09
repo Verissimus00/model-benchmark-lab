@@ -1,0 +1,146 @@
+{
+  "dataset_version": "1.0.0",
+  "description": "20 objectively verifiable benchmark questions for deterministic scoring.",
+  "questions": [
+    {
+      "id": "q01",
+      "category": "arithmetic",
+      "prompt": "What is 17 * 24? Reply with only the integer.",
+      "expected": "408",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q02",
+      "category": "arithmetic",
+      "prompt": "What is 144 / 12? Reply with only the integer.",
+      "expected": "12",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q03",
+      "category": "arithmetic",
+      "prompt": "What is 2^10 (2 to the power of 10)? Reply with only the integer.",
+      "expected": "1024",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q04",
+      "category": "arithmetic",
+      "prompt": "What is the remainder when 97 is divided by 7? Reply with only the integer.",
+      "expected": "6",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q05",
+      "category": "arithmetic",
+      "prompt": "What is 15% of 200? Reply with only the integer.",
+      "expected": "30",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q06",
+      "category": "arithmetic",
+      "prompt": "What is the sum of the first 5 positive integers (1+2+3+4+5)? Reply with only the integer.",
+      "expected": "15",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q07",
+      "category": "arithmetic",
+      "prompt": "If a rectangle has width 9 and height 6, what is its perimeter? Reply with only the integer.",
+      "expected": "30",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q08",
+      "category": "arithmetic",
+      "prompt": "What is the square root of 225? Reply with only the integer.",
+      "expected": "15",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q09",
+      "category": "string",
+      "prompt": "How many characters are in the word 'benchmark'? Reply with only the integer.",
+      "expected": "9",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q10",
+      "category": "string",
+      "prompt": "Reverse the string 'abcd'. Reply with only the reversed string.",
+      "expected": "dcba",
+      "rule": "normalized_text"
+    },
+    {
+      "id": "q11",
+      "category": "string",
+      "prompt": "Convert 'OpenAI' to all lowercase. Reply with only the lowercase string.",
+      "expected": "openai",
+      "rule": "normalized_text"
+    },
+    {
+      "id": "q12",
+      "category": "string",
+      "prompt": "What is the 3rd letter of the English alphabet? Reply with only the single uppercase letter.",
+      "expected": "c",
+      "rule": "normalized_text"
+    },
+    {
+      "id": "q13",
+      "category": "cs_basics",
+      "prompt": "How many bits are in 1 byte? Reply with only the integer.",
+      "expected": "8",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q14",
+      "category": "cs_basics",
+      "prompt": "What is the decimal value of binary 1010? Reply with only the integer.",
+      "expected": "10",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q15",
+      "category": "cs_basics",
+      "prompt": "In HTTP, what 3-digit status code means 'Not Found'? Reply with only the integer.",
+      "expected": "404",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q16",
+      "category": "cs_basics",
+      "prompt": "What is the default port number for HTTPS? Reply with only the integer.",
+      "expected": "443",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q17",
+      "category": "logic",
+      "prompt": "If all A are B, and all B are C, are all A necessarily C? Reply with only 'yes' or 'no'.",
+      "expected": "yes",
+      "rule": "normalized_text"
+    },
+    {
+      "id": "q18",
+      "category": "logic",
+      "prompt": "In Python, what does len([10, 20, 30, 40]) evaluate to? Reply with only the integer.",
+      "expected": "4",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q19",
+      "category": "logic",
+      "prompt": "What is the next number in the sequence: 2, 4, 8, 16, ? Reply with only the integer.",
+      "expected": "32",
+      "rule": "numeric_match"
+    },
+    {
+      "id": "q20",
+      "category": "logic",
+      "prompt": "Is 29 a prime number? Reply with only 'yes' or 'no'.",
+      "expected": "yes",
+      "rule": "normalized_text"
+    }
+  ]
+}

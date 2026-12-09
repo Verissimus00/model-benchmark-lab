@@ -1,0 +1,41 @@
+{
+  "run_id": "20261209T140827Z",
+  "dataset_version": "1.0.0",
+  "question_count": 2,
+  "inference_options": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "config_fingerprint": "428a95ae8c1c299a203d300d463bf52291001ffdff75f69930de81018c94b244",
+  "models": {
+    "llama3.2:3b": {
+      "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "digest_error": null,
+      "total_questions": 2,
+      "passed": 2,
+      "accuracy": 1.0,
+      "errors": 0,
+      "avg_wall_latency_s": 3.8864,
+      "total_wall_latency_s": 7.7727,
+      "prompt_tokens_total": 78,
+      "eval_tokens_total": 4
+    },
+    "qwen3:4b": {
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "digest_error": null,
+      "total_questions": 2,
+      "passed": 2,
+      "accuracy": 1.0,
+      "errors": 0,
+      "avg_wall_latency_s": 14.8537,
+      "total_wall_latency_s": 29.7074,
+      "prompt_tokens_total": 53,
+      "eval_tokens_total": 1071
+    }
+  },
+  "artifacts": {
+    "jsonl": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T140827Z.jsonl",
+    "summary": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T140827Z_summary.json",
+    "report": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T140827Z_report.md"
+  }
+}

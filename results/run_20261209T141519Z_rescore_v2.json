@@ -1,0 +1,34 @@
+{
+  "source_run_id": "20261209T141519Z",
+  "scorer_version": "2.0.0",
+  "counts": {
+    "llama3.2:3b": {
+      "total": 20,
+      "v1_passed": 17,
+      "v2_passed": 17,
+      "format_compliant": 20
+    },
+    "qwen3:4b": {
+      "total": 20,
+      "v1_passed": 20,
+      "v2_passed": 18,
+      "format_compliant": 18
+    }
+  },
+  "score_changes": [
+    {
+      "model": "qwen3:4b",
+      "question_id": "q07",
+      "v1_passed": true,
+      "v2_passed": false,
+      "raw": "The perimeter of a rectangle is calculated using the formula $ 2 \\times (\\text{width} + \\text{height}) $. Substituting the given values:\n\n$$\n2 \\times (9 + 6) = 2 \\times 15 = 30\n$$\n\n**30**"
+    },
+    {
+      "model": "qwen3:4b",
+      "question_id": "q14",
+      "v1_passed": true,
+      "v2_passed": false,
+      "raw": "To determine the decimal value of the binary number **1010**, we interpret each digit in terms of powers of 2, starting from the rightmost digit (which corresponds to $2^0$).\n\n---\n\n### Step-by-Step Conversion\n\nThe binary number **1010** has four digits. We label the positions from right to left as follows:\n\n| Position | Digit | Power of 2 | Value |\n|----------|-------|-------------|--------|\n| 0        | 0     | $2^0 = 1$ | $0 \\times 1 = 0$ |\n| 1        | 1     | $2^1 = 2$ | $1 \\times 2 = 2$ |\n| 2        | 0     | $2^2 = 4$ | $0 \\times 4 = 0$ |\n| 3        | 1     | $2^3 = 8$ | $1 \\times 8 = 8$ |\n\nNow, summing the values:\n\n$$\n8 + 0 + 2 + 0 = 10\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{10}\n$$"
+    }
+  ]
+}

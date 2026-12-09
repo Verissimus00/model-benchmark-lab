@@ -1,0 +1,52 @@
+{
+  "run_id": "20261209T143234Z",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "502bd11a9d38b48bdafc946cac6e8979450c22f8514d8e66fc9ff5371b6b3d01",
+  "question_count": 2,
+  "trials": 2,
+  "scorer_version": "2.1.0",
+  "inference_options": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "think_setting": "default",
+  "ollama_client_sha256": "e40fa584717b4d144d0cd25ee4b1232408afdf59ad9b788b6c2b5a30b28fad5a",
+  "config_fingerprint": "d054247f7c3f1d0b76219a3cd45f34b0cb5a8e1fe78202fd52edee59ef33a5ec",
+  "models": {
+    "llama3.2:3b": {
+      "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "digest_error": null,
+      "total_executions": 4,
+      "passed": 4,
+      "accuracy": 1.0,
+      "errors": 0,
+      "avg_wall_latency_s": 3.0593,
+      "median_wall_latency_s": 2.3285,
+      "total_wall_latency_s": 12.2371,
+      "cold_start_load_s": 3.0943,
+      "prompt_tokens_total": 156,
+      "eval_tokens_total": 8,
+      "incorrect_questions": []
+    },
+    "qwen3:4b": {
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "digest_error": null,
+      "total_executions": 4,
+      "passed": 4,
+      "accuracy": 1.0,
+      "errors": 0,
+      "avg_wall_latency_s": 13.538,
+      "median_wall_latency_s": 12.6364,
+      "total_wall_latency_s": 54.1519,
+      "cold_start_load_s": 4.3327,
+      "prompt_tokens_total": 106,
+      "eval_tokens_total": 2142,
+      "incorrect_questions": []
+    }
+  },
+  "artifacts": {
+    "jsonl": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T143234Z.jsonl",
+    "summary": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T143234Z_summary.json",
+    "report": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T143234Z_report.md"
+  }
+}

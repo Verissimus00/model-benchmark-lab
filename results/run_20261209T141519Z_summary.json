@@ -1,0 +1,76 @@
+{
+  "run_id": "20261209T141519Z",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "502bd11a9d38b48bdafc946cac6e8979450c22f8514d8e66fc9ff5371b6b3d01",
+  "question_count": 20,
+  "trials": 1,
+  "inference_options": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "think_setting": "default",
+  "ollama_client_sha256": "e40fa584717b4d144d0cd25ee4b1232408afdf59ad9b788b6c2b5a30b28fad5a",
+  "config_fingerprint": "5b20f43a56796563e26e591811666212355cc120b36b9b3c255efb9bc77a3a94",
+  "models": {
+    "llama3.2:3b": {
+      "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "digest_error": null,
+      "total_executions": 20,
+      "passed": 17,
+      "accuracy": 0.85,
+      "errors": 0,
+      "avg_wall_latency_s": 2.5343,
+      "median_wall_latency_s": 2.4011,
+      "total_wall_latency_s": 50.6856,
+      "cold_start_load_s": 3.1321,
+      "prompt_tokens_total": 881,
+      "eval_tokens_total": 45,
+      "incorrect_questions": [
+        {
+          "trial": 1,
+          "question_id": "q07",
+          "expected": "30",
+          "normalized_actual": "22",
+          "raw_response": "22",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "q17",
+          "expected": "yes",
+          "normalized_actual": "no",
+          "raw_response": "No.",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "q20",
+          "expected": "yes",
+          "normalized_actual": "no",
+          "raw_response": "No.",
+          "error": null
+        }
+      ]
+    },
+    "qwen3:4b": {
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "digest_error": null,
+      "total_executions": 20,
+      "passed": 20,
+      "accuracy": 1.0,
+      "errors": 0,
+      "avg_wall_latency_s": 12.3344,
+      "median_wall_latency_s": 9.1051,
+      "total_wall_latency_s": 246.6881,
+      "cold_start_load_s": 4.339,
+      "prompt_tokens_total": 602,
+      "eval_tokens_total": 9908,
+      "incorrect_questions": []
+    }
+  },
+  "artifacts": {
+    "jsonl": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T141519Z.jsonl",
+    "summary": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T141519Z_summary.json",
+    "report": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T141519Z_report.md"
+  }
+}
