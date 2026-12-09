@@ -1,0 +1,232 @@
+{
+  "run_id": "20261209T182541Z",
+  "dataset_version": "demonstration-v1",
+  "dataset_sha256": "836c82f56ac7f76e55d52a8e2408d5c9ede1305ff0e5b9fdaed71c48893e0cb7",
+  "question_count": 5,
+  "trials": 1,
+  "scorer_version": "2.2.0",
+  "verify_mode": "deterministic",
+  "evaluators": [],
+  "inference_options": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "think_setting": "default",
+  "ollama_client_sha256": "e40fa584717b4d144d0cd25ee4b1232408afdf59ad9b788b6c2b5a30b28fad5a",
+  "config_fingerprint": "53bff7e412cf224c58d42f15d063c7e4ad89492d8527315dd399e579806cd690",
+  "models": {
+    "llama3.2:3b": {
+      "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "digest_error": null,
+      "total_executions": 5,
+      "passed": 0,
+      "accuracy": 0.0,
+      "errors": 0,
+      "avg_wall_latency_s": 3.1155,
+      "median_wall_latency_s": 2.4588,
+      "total_wall_latency_s": 15.5773,
+      "cold_start_load_s": 3.2192,
+      "prompt_tokens_total": 302,
+      "eval_tokens_total": 55,
+      "escalations_used": 0,
+      "verification_disagreements": 0,
+      "incorrect_questions": [
+        {
+          "trial": 1,
+          "question_id": "demo_01",
+          "expected": "156",
+          "normalized_actual": "185",
+          "raw_response": "185",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "demo_02",
+          "expected": "14",
+          "normalized_actual": "17",
+          "raw_response": "17",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "demo_03",
+          "expected": "2",
+          "normalized_actual": "2",
+          "raw_response": "The interest coverage ratio is calculated as EBIT / Interest Expense. \n\nNew EBIT = $120 million * 0.5 = $60 million\nInterest Coverage Ratio = $60 million / $30 million = 2",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "demo_04",
+          "expected": "36",
+          "normalized_actual": "4",
+          "raw_response": "4",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "demo_05",
+          "expected": "96",
+          "normalized_actual": "80",
+          "raw_response": "$80",
+          "error": null
+        }
+      ]
+    },
+    "qwen3:4b": {
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "digest_error": null,
+      "total_executions": 5,
+      "passed": 2,
+      "accuracy": 0.4,
+      "errors": 0,
+      "avg_wall_latency_s": 14.5341,
+      "median_wall_latency_s": 14.0503,
+      "total_wall_latency_s": 72.6706,
+      "cold_start_load_s": 4.619,
+      "prompt_tokens_total": 239,
+      "eval_tokens_total": 2885,
+      "escalations_used": 0,
+      "verification_disagreements": 0,
+      "incorrect_questions": [
+        {
+          "trial": 1,
+          "question_id": "demo_02",
+          "expected": "14",
+          "normalized_actual": "14",
+          "raw_response": "To determine the minimum number of trucks required to transport 53 containers, where each truck can carry a maximum of 4 containers, we begin by analyzing the division of the total number of containers by the capacity per truck.\n\n---\n\n### Step 1: Perform the Division\n\nWe divide the total number of containers (53) by the maximum number of containers each truck can carry (4):\n\n$$\n\\frac{53}{4} = 13 \\text{ remainder } 1\n$$\n\nThis means that **13 trucks** can carry **52 containers**, and there is **1 container left over**.\n\n---\n\n### Step 2: Account for the Remainder\n\nSince the remainder is **1**, we need an additional truck to carry that last container. Therefore, the total number of trucks required is:\n\n$$\n13 + 1 = 14\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{14}\n$$",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "demo_04",
+          "expected": "36",
+          "normalized_actual": "36",
+          "raw_response": "To determine the probability of rolling a six **both times** when a fair six-sided die is rolled twice, we begin by analyzing the nature of the event.\n\n---\n\n### Step 1: Understand the Probability of a Single Roll\n\nA fair six-sided die has outcomes {1, 2, 3, 4, 5, 6}, each with equal probability. Therefore, the probability of rolling a six on a single roll is:\n\n$$\nP(\\text{six}) = \\frac{1}{6}\n$$\n\n---\n\n### Step 2: Consider the Two Rolls\n\nSince the die is fair and the rolls are independent (the outcome of one roll does not affect the other), the probability of rolling a six **on both rolls** is the product of the individual probabilities:\n\n$$\nP(\\text{six both times}) = P(\\text{six on first roll}) \\times P(\\text{six on second roll}) = \\frac{1}{6} \\times \\frac{1}{6} = \\frac{1}{36}\n$$\n\nThis result can also be verified by counting favorable outcomes. There are $6 \\times 6 = 36$ total possible outcomes for two rolls, and only **one** of those outcomes is (6, 6). So the probability is:\n\n$$\n\\frac{1}{36}\n$$\n\n---\n\n### Step 3: Express as Reduced Fraction and Return Denominator\n\nThe fraction $\\frac{1}{36}$ is already in its simplest form (since 1 and 36 share no common factors other than 1). Therefore, the **denominator** of the reduced fraction is:\n\n$$\n\\boxed{36}\n$$",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "demo_05",
+          "expected": "96",
+          "normalized_actual": "96",
+          "raw_response": "The original price is $100. After a 20% increase, the price becomes $100 \\times 1.20 = 120$. Then, a 20% decrease on the new price results in $120 \\times 0.80 = 96$. \n\n**96**",
+          "error": null
+        }
+      ]
+    },
+    "phi3:mini": {
+      "model_digest": "4f222292793889a9a40a020799cfd28d53f3e01af25d48e06c5e708610fc47e9",
+      "digest_error": null,
+      "total_executions": 5,
+      "passed": 1,
+      "accuracy": 0.2,
+      "errors": 0,
+      "avg_wall_latency_s": 3.6358,
+      "median_wall_latency_s": 3.5546,
+      "total_wall_latency_s": 18.1789,
+      "cold_start_load_s": 3.7278,
+      "prompt_tokens_total": 251,
+      "eval_tokens_total": 151,
+      "escalations_used": 0,
+      "verification_disagreements": 0,
+      "incorrect_questions": [
+        {
+          "trial": 1,
+          "question_id": "demo_01",
+          "expected": "156",
+          "normalized_actual": "168",
+          "raw_response": "168",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "demo_03",
+          "expected": "2",
+          "normalized_actual": "2",
+          "raw_response": "The interest coverage ratio is calculated as EBIT divided by interest expense. Originally, the ratio is 120/30 = 4. After a 50% decline in EBIT, the new EBIT is 60 million. The new interest coverage ratio is 60/30 = 2.",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "demo_04",
+          "expected": "36",
+          "normalized_actual": "36",
+          "raw_response": "The probability of rolling a six on a fair six-sided die is 1/6. Since the rolls are independent events, the probability of rolling a six on both rolls is (1/6) * (1/6) = 1/36. The denominator of this fraction is 36.",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "demo_05",
+          "expected": "96",
+          "normalized_actual": "96",
+          "raw_response": "$96",
+          "error": null
+        }
+      ]
+    },
+    "gemma2:2b": {
+      "model_digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+      "digest_error": null,
+      "total_executions": 5,
+      "passed": 0,
+      "accuracy": 0.0,
+      "errors": 0,
+      "avg_wall_latency_s": 3.2344,
+      "median_wall_latency_s": 2.4639,
+      "total_wall_latency_s": 16.1719,
+      "cold_start_load_s": 4.3184,
+      "prompt_tokens_total": 235,
+      "eval_tokens_total": 31,
+      "escalations_used": 0,
+      "verification_disagreements": 0,
+      "incorrect_questions": [
+        {
+          "trial": 1,
+          "question_id": "demo_01",
+          "expected": "156",
+          "normalized_actual": "192",
+          "raw_response": "192 \n",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "demo_02",
+          "expected": "14",
+          "normalized_actual": "13",
+          "raw_response": "13 \n",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "demo_03",
+          "expected": "2",
+          "normalized_actual": "4.0",
+          "raw_response": "4.0 \n",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "demo_04",
+          "expected": "36",
+          "normalized_actual": "12",
+          "raw_response": "12 \n",
+          "error": null
+        },
+        {
+          "trial": 1,
+          "question_id": "demo_05",
+          "expected": "96",
+          "normalized_actual": "120.00",
+          "raw_response": "120.00 \n",
+          "error": null
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "jsonl": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T182541Z.jsonl",
+    "summary": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T182541Z_summary.json",
+    "report": "C:\\Users\\Owner\\AI-Engineering\\model-benchmark-lab\\results\\run_20261209T182541Z_report.md"
+  }
+}

@@ -42,3 +42,11 @@
   - `llama3.2:3b`: **4/5 (80%)** mathematically correct (`gsm8k_05` wrong: `80` vs `20`), `1/5` format-compliant.
   - `phi3:mini`: **3/5 (60%)** mathematically correct (`gsm8k_03` wrong: `$5,000`; `gsm8k_05` off-topic), `0/5` format-compliant.
   - `gemma2:2b`: **1/5 (20%)** mathematically correct, `5/5` format-compliant.
+
+## 2026-12-09 — Demonstration Experiment (`demonstration_v1.json`, `math_final_answer`)
+- **Dataset**: `data/demonstration_v1.json` (`demonstration-v1`, SHA-256 `836c82f56ac7f76e55d52a8e2408d5c9ede1305ff0e5b9fdaed71c48893e0cb7`).
+- **Run ID**: `20261209T182541Z` (4 models × 5 questions × 1 trial = 20 calls, `deterministic`, `temperature=0, seed=42`, `2m 12s`):
+  - `qwen3:4b`: `5/5` math_correct, `2/5` format_compliant, `2/5` strict_passed, `0` indeterminate, `72.6706 s` total (`14.5341 s` mean, `14.5341 s` per math_correct), `239` prompt / `2885` eval tokens.
+  - `phi3:mini`: `4/5` math_correct, `2/5` format_compliant, `1/5` strict_passed, `0` indeterminate, `18.1789 s` total (`3.6358 s` mean, `4.5447 s` per math_correct), `251` prompt / `151` eval tokens.
+  - `llama3.2:3b`: `1/5` math_correct, `3/5` format_compliant, `0/5` strict_passed, `0` indeterminate, `15.5773 s` total (`3.1155 s` mean, `15.5773 s` per math_correct), `302` prompt / `55` eval tokens.
+  - `gemma2:2b`: `0/5` math_correct, `5/5` format_compliant, `0/5` strict_passed, `0` indeterminate, `16.1719 s` total (`3.2344 s` mean, `n/a` per math_correct), `235` prompt / `31` eval tokens.

@@ -1,0 +1,41 @@
+{
+  "dataset_version": "demonstration-v1",
+  "description": "5-question demonstration dataset using math_final_answer scoring.",
+  "questions": [
+    {
+      "id": "demo_01",
+      "category": "demonstration",
+      "prompt": "A warehouse contains 240 containers. If 35% are dispatched, how many remain? Reply with only the final numerical answer.",
+      "expected": "156",
+      "rule": "math_final_answer"
+    },
+    {
+      "id": "demo_02",
+      "category": "demonstration",
+      "prompt": "You must transport 53 containers. Each truck can carry a maximum of 4 containers. What is the minimum number of trucks required? Reply with only the final numerical answer.",
+      "expected": "14",
+      "rule": "math_final_answer"
+    },
+    {
+      "id": "demo_03",
+      "category": "demonstration",
+      "prompt": "A company has $120 million in EBIT and $30 million in interest expense. EBIT declines by 50%. What is its new interest coverage ratio? Reply with only the final numerical answer.",
+      "expected": "2",
+      "rule": "math_final_answer"
+    },
+    {
+      "id": "demo_04",
+      "category": "demonstration",
+      "prompt": "A fair six-sided die is rolled twice. What is the probability of rolling a six both times? Express the probability as a reduced fraction and return only its denominator. Reply with only the final numerical answer.",
+      "expected": "36",
+      "rule": "math_final_answer"
+    },
+    {
+      "id": "demo_05",
+      "category": "demonstration",
+      "prompt": "A product costs $100. Its price increases by 20%, then decreases by 20%. What is the final price in dollars? Reply with only the final numerical answer.",
+      "expected": "96",
+      "rule": "math_final_answer"
+    }
+  ]
+}
