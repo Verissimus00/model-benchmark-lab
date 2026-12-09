@@ -37,3 +37,8 @@
 - **Live inference runs**: Smoke test (44s) + 20-question baseline (5m 2s) + `qwen3:4b` `think=False` (4m 8s) + 2×2×2 repeated-trial (1m 11s) = **11m 5s** total live inference.
 - **API expenditure**: \$0.00 (0 paid API calls).
 - **Unmeasured**: Local electricity cost and hardware wear (non-zero, not priced).
+
+## GitHub Publication
+- **Private Repository**: `https://github.com/Verissimus00/model-benchmark-lab`
+- **Verified Commit**: `2e3ed91787812ba9c4005050e2117ff2908fe6f2` (`master` synchronized with `origin/master`).
+- **Methodology**: `gh` CLI browser auth failed; direct PowerShell `git push -u origin master` via Git Credential Manager succeeded. Future backup/sync: `git push origin master`.
