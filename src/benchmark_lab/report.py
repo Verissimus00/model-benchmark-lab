@@ -12,6 +12,7 @@ def format_report(summary: dict[str, Any]) -> str:
         f"- **Dataset version**: `{summary['dataset_version']}` ({summary['question_count']} questions, {summary.get('trials', 1)} trial(s))",
         f"- **Dataset SHA-256**: `{summary.get('dataset_sha256', 'unknown')}`",
         f"- **Inference options**: `{summary['inference_options']}` (think=`{summary.get('think_setting', 'default')}`)",
+        f"- **Verification mode**: `{summary.get('verify_mode', 'deterministic')}` (evaluators=`{summary.get('evaluators', [])}`)",
         f"- **Config fingerprint (SHA-256)**: `{summary['config_fingerprint']}`",
         f"- **Ollama client SHA-256**: `{summary.get('ollama_client_sha256', 'unknown')}`",
         "",

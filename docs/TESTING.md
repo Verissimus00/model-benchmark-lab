@@ -1,8 +1,8 @@
 # Testing — Project 11A
 
 ## Automated Unit & Regression Tests
-- `py -3.13 -m unittest discover -s tests -v`: **10/10 passed** in 0.071s (zero warnings).
-- Covers: all 20 answer keys (`q01`–`q20`), `scorer.py` v2.1.0 (`answer_correct`, `format_compliant`, `passed`, indeterminate `None` for conflicting numbers, negative signs, malformed responses, explanatory prose), `ollama_bridge` SHA-256, and `trials=2` persistence.
+- `py -3.13 -m unittest discover -s tests -v`: **16/16 passed** (zero warnings).
+- Covers: all 20 answer keys (`q01`–`q20`), `scorer.py` v2.1.0 (`answer_correct`, `format_compliant`, `passed`, indeterminate `None` for conflicting numbers, negative signs, malformed responses, explanatory prose), `ollama_bridge` SHA-256, `trials=2` persistence, and simulated hybrid verification (`deterministic`, `independent`, `adaptive`, fail-closed 3-evaluator validation, disagreement, malformed/error handling, `max_escalations`).
 
 ## Live & Rescored Benchmark Results
 - **Smoke Test (`20261209T140827Z`, `--limit 2`)**: `llama3.2:3b` 2/2 (7.7727 s), `qwen3:4b` 2/2 (29.7074 s).

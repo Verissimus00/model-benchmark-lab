@@ -20,6 +20,12 @@ from benchmark_lab.ollama_bridge import (  # noqa: E402
 from benchmark_lab.report import format_report  # noqa: E402
 from benchmark_lab.runner import DEFAULT_DATASET, load_dataset, run_benchmark  # noqa: E402
 from benchmark_lab.scorer import extract_number, normalize_text, score_answer  # noqa: E402
+from benchmark_lab.verifier import (  # noqa: E402
+    parse_evaluator_response,
+    run_independent_verification,
+    should_escalate,
+    validate_evaluators,
+)
 
 
 class _FakeClient:
@@ -165,6 +171,134 @@ class TestBridgeRunnerAndReport(unittest.TestCase):
             self.assertIn("Cold-Start Load (s)", report_text)
             self.assertIn("Incorrect Answers", report_text)
             self.assertIn("Benchmark Report", format_report(summary))
+
+
+class _HybridFakeClient:
+    calls: list[str] = []
+
+    def __init__(self, model: str, timeout: float):
+        self.model = model
+        self.timeout = timeout
+
+    def model_digest(self) -> str:
+        return f"sha256:fake-{self.model}"
+
+    def generate(self, prompt: str, *, options=None):
+        _HybridFakeClient.calls.append(self.model)
+        if self.model == "target-model":
+            if "17 * 24" in prompt:
+                text = "22 or 408"  # indeterminate (conflicting numbers)
+            else:
+                text = "12"
+            return GenerationResult(
+                model=self.model,
+                text=text,
+                metrics=GenerationMetrics(prompt_eval_count=5, eval_count=3),
+            )
+        if self.model == "eval-a":
+            text = '{"verdict": "correct", "reason": "Matches 408."}'
+        elif self.model == "eval-b":
+            text = '{"verdict": "incorrect", "reason": "Conflicting numbers."}'
+        elif self.model == "eval-c":
+            text = "not-valid-json"
+        elif self.model == "eval-err":
+            raise OllamaError("timeout", "Simulated evaluator failure")
+        else:
+            text = '{"verdict": "indeterminate", "reason": "Unknown."}'
+        return GenerationResult(
+            model=self.model,
+            text=text,
+            metrics=GenerationMetrics(prompt_eval_count=12, eval_count=6),
+        )
+
+
+class TestHybridVerification(unittest.TestCase):
+    def setUp(self):
+        _HybridFakeClient.calls.clear()
+
+    def test_evaluator_validation_fail_closed(self):
+        with self.assertRaises(ValueError):
+            validate_evaluators(("eval-a", "eval-b"), "target-model")
+        with self.assertRaises(ValueError):
+            validate_evaluators(("eval-a", "eval-a", "eval-b"), "target-model")
+        with self.assertRaises(ValueError):
+            validate_evaluators(("eval-a", "eval-b", "target-model"), "target-model")
+
+    def test_parse_evaluator_response_malformed(self):
+        v, _, err = parse_evaluator_response("bad json")
+        self.assertEqual(v, "indeterminate")
+        self.assertIsNotNone(err)
+        v2, r2, err2 = parse_evaluator_response('{"verdict": "correct", "reason": "ok"}')
+        self.assertEqual((v2, r2, err2), ("correct", "ok", None))
+
+    def test_deterministic_mode_zero_extra_inference(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            summary_path = run_benchmark(
+                models=("target-model",),
+                results_dir=Path(tmp),
+                limit=2,
+                client_factory=_HybridFakeClient,
+                verify_mode="deterministic",
+            )
+            self.assertEqual(_HybridFakeClient.calls, ["target-model", "target-model"])
+            summary = json.loads(summary_path.read_text(encoding="utf-8"))
+            self.assertEqual(summary["models"]["target-model"]["escalations_used"], 0)
+
+    def test_independent_three_evaluators_and_disagreement(self):
+        res = run_independent_verification(
+            question_prompt="What is 17 * 24?",
+            expected="408",
+            actual="22 or 408",
+            target_model="target-model",
+            evaluators=("eval-a", "eval-b", "eval-c"),
+            client_factory=_HybridFakeClient,
+        )
+        self.assertEqual(res["consensus_status"], "disputed")
+        self.assertTrue(res["disagreement"])
+        self.assertEqual([r["verdict"] for r in res["results"]], ["correct", "incorrect", "indeterminate"])
+
+    def test_evaluator_execution_failure_maps_indeterminate(self):
+        res = run_independent_verification(
+            question_prompt="Q",
+            expected="1",
+            actual="1",
+            target_model="target-model",
+            evaluators=("eval-a", "eval-b", "eval-err"),
+            client_factory=_HybridFakeClient,
+        )
+        self.assertEqual(res["results"][2]["verdict"], "indeterminate")
+        self.assertIn("timeout", res["results"][2]["error"])
+
+    def test_adaptive_escalation_and_limit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            summary_path = run_benchmark(
+                models=("target-model",),
+                results_dir=Path(tmp),
+                limit=2,
+                client_factory=_HybridFakeClient,
+                verify_mode="adaptive",
+                evaluators=("eval-a", "eval-b", "eval-c"),
+                max_escalations=1,
+            )
+            summary = json.loads(summary_path.read_text(encoding="utf-8"))
+            stats = summary["models"]["target-model"]
+            self.assertEqual(stats["escalations_used"], 1)
+            self.assertEqual(stats["verification_disagreements"], 1)
+            report_text = Path(summary["artifacts"]["report"]).read_text(encoding="utf-8")
+            self.assertIn("Verification mode", report_text)
+            self.assertIn("adaptive", report_text)
+
+        # Verify max_escalations=0 prevents escalation
+        s_indet = score_answer("22 or 408", "408", "numeric_match")
+        self.assertFalse(
+            should_escalate(
+                s_indet,
+                verify_mode="adaptive",
+                escalate_on_fail=False,
+                escalations_used=1,
+                max_escalations=1,
+            )
+        )
 
 
 if __name__ == "__main__":

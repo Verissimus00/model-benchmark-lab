@@ -33,10 +33,16 @@ $env:PYTHONPATH = "src"
 py -3.13 -m benchmark_lab.runner --limit 2 --trials 2
 ```
 
-Run the full 20-question benchmark (with optional `--think default|true|false`):
+Run the full 20-question benchmark (with optional `--think default|true|false` and `--verify-mode deterministic|independent|adaptive`):
 ```powershell
 $env:PYTHONPATH = "src"
 py -3.13 -m benchmark_lab.runner
+```
+
+Run with hybrid verification (requires 3 distinct non-self evaluator models):
+```powershell
+$env:PYTHONPATH = "src"
+py -3.13 -m benchmark_lab.runner --verify-mode adaptive --evaluators model-a model-b model-c --max-escalations 5
 ```
 
 ## Artifacts, Preservation & Recovery

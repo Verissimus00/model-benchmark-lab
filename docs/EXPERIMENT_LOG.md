@@ -14,3 +14,7 @@
 ## 2026-12-09 — Step 5 Scorer v2.1.0 & 2×2×2 Repeated-Trial Verification
 - **Scorer v2.1.0**: Added `answer_correct` (`True`/`False`/`None` indeterminate for conflicting numbers) alongside `format_compliant` and `passed`.
 - **Run ID**: `20261209T143234Z` (`--limit 2 --trials 2`, 8 requests, 1m 11s; reduced from 80 requests to conserve compute). `llama3.2:3b` 4/4 (12.2371 s, 8 eval tokens), `qwen3:4b` 4/4 (54.1519 s, 2142 eval tokens).
+
+## 2026-12-09 — Hybrid Verification Extension (Step 2)
+- **Implementation**: Added `src/benchmark_lab/verifier.py` (`deterministic`, `independent`, `adaptive`) with fail-closed 3-evaluator validation, isolated prompts, JSON verdict parsing, and `max_escalations` cap.
+- **Verification**: `16/16` unit/regression tests passed (`0.079s`) using `_HybridFakeClient`. Live 3-model verification deferred/blocked because only 2 local models (`llama3.2:3b`, `qwen3:4b`) are installed.

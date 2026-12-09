@@ -11,7 +11,13 @@ from typing import Any, Callable, Optional
 
 from .ollama_bridge import OllamaClient, OllamaError, client_source_sha256
 from .report import write_report
-from .scorer import SCORER_VERSION, score_answer
+from .scorer import SCORER_VERSION, ScoreResult, score_answer
+from .verifier import (
+    VALID_VERIFY_MODES,
+    run_independent_verification,
+    should_escalate,
+    validate_evaluators,
+)
 
 DEFAULT_MODELS = ("llama3.2:3b", "qwen3:4b")
 DEFAULT_DATASET = Path(__file__).resolve().parents[2] / "data" / "questions_v1.json"
@@ -44,10 +50,21 @@ def run_benchmark(
     options: Optional[dict[str, Any]] = None,
     timeout: float = 120.0,
     client_factory: Optional[Callable[[str, float], Any]] = None,
+    verify_mode: str = "deterministic",
+    evaluators: tuple[str, ...] = (),
+    escalate_on_fail: bool = False,
+    max_escalations: int = 5,
 ) -> Path:
     """Run sequential benchmark across models and persist JSONL + summary JSON."""
     if trials < 1:
         raise ValueError("trials must be >= 1")
+    if verify_mode not in VALID_VERIFY_MODES:
+        raise ValueError(f"Unsupported verify_mode: {verify_mode!r}")
+    if max_escalations < 0:
+        raise ValueError("max_escalations must be >= 0")
+    if verify_mode == "independent":
+        for model_name in models:
+            validate_evaluators(evaluators, model_name)
     dataset_bytes = dataset_path.read_bytes()
     dataset_sha256 = hashlib.sha256(dataset_bytes).hexdigest()
     dataset = load_dataset(dataset_path)
@@ -82,6 +99,8 @@ def run_benchmark(
         prompt_tokens_total = 0
         cold_start_load_s: Optional[float] = None
         incorrect_questions: list[dict[str, Any]] = []
+        escalations_used = 0
+        verification_disagreements = 0
 
         for trial_idx in range(1, trials + 1):
             for q_idx, q in enumerate(questions):
@@ -123,9 +142,33 @@ def run_benchmark(
                     norm_actual = score.normalized_actual
                     norm_expected = score.normalized_expected
                 else:
+                    score = ScoreResult(False, False, False, "", q["expected"], q["rule"])
                     passed = False
                     norm_actual = ""
                     norm_expected = q["expected"]
+
+                independent_eval: Optional[dict[str, Any]] = None
+                escalated = False
+                if err_str is None and should_escalate(
+                    score,
+                    verify_mode=verify_mode,
+                    escalate_on_fail=escalate_on_fail,
+                    escalations_used=escalations_used,
+                    max_escalations=max_escalations,
+                ):
+                    escalated = True
+                    escalations_used += 1
+                    independent_eval = run_independent_verification(
+                        question_prompt=q["prompt"],
+                        expected=q["expected"],
+                        actual=raw_text,
+                        target_model=model_name,
+                        evaluators=evaluators,
+                        client_factory=factory,
+                        timeout=timeout,
+                    )
+                    if independent_eval["disagreement"]:
+                        verification_disagreements += 1
 
                 if passed:
                     passed_count += 1
@@ -157,6 +200,13 @@ def run_benchmark(
                     "raw_response": raw_text,
                     "normalized_actual": norm_actual,
                     "passed": passed,
+                    "answer_correct": score.answer_correct,
+                    "format_compliant": score.format_compliant,
+                    "verification": {
+                        "mode": verify_mode,
+                        "escalated": escalated,
+                        "independent": independent_eval,
+                    },
                     "error": err_str,
                     "wall_latency_s": wall_latency_s,
                     "metrics": metrics_dict,
@@ -179,6 +229,8 @@ def run_benchmark(
             "cold_start_load_s": cold_start_load_s,
             "prompt_tokens_total": prompt_tokens_total,
             "eval_tokens_total": eval_tokens_total,
+            "escalations_used": escalations_used,
+            "verification_disagreements": verification_disagreements,
             "incorrect_questions": incorrect_questions,
         }
 
@@ -193,6 +245,8 @@ def run_benchmark(
         "question_count": len(questions),
         "trials": trials,
         "scorer_version": SCORER_VERSION,
+        "verify_mode": verify_mode,
+        "evaluators": list(evaluators),
         "inference_options": inference_options,
         "think_setting": "default" if think is None else think,
         "ollama_client_sha256": ollama_sha256,
@@ -233,6 +287,29 @@ def main(argv: Optional[list[str]] = None) -> int:
         default="default",
         help="Explicitly set Ollama think parameter.",
     )
+    parser.add_argument(
+        "--verify-mode",
+        choices=VALID_VERIFY_MODES,
+        default="deterministic",
+        help="Verification mode (default: deterministic).",
+    )
+    parser.add_argument(
+        "--evaluators",
+        nargs="+",
+        default=[],
+        help="Three distinct evaluator models for independent/adaptive verification.",
+    )
+    parser.add_argument(
+        "--escalate-on-fail",
+        action="store_true",
+        help="In adaptive mode, also escalate when deterministic scoring fails.",
+    )
+    parser.add_argument(
+        "--max-escalations",
+        type=int,
+        default=5,
+        help="Maximum adaptive escalations per model.",
+    )
     parser.add_argument("--timeout", type=float, default=120.0)
     args = parser.parse_args(argv)
 
@@ -245,6 +322,10 @@ def main(argv: Optional[list[str]] = None) -> int:
         trials=args.trials,
         think=think_val,
         timeout=args.timeout,
+        verify_mode=args.verify_mode,
+        evaluators=tuple(args.evaluators),
+        escalate_on_fail=args.escalate_on_fail,
+        max_escalations=args.max_escalations,
     )
     print(f"Benchmark complete. Summary: {summary_path}")
     return 0

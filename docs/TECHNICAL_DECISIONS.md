@@ -7,3 +7,4 @@
 5. **Sequential model execution**: `llama3.2:3b` and `qwen3:4b` run one after another to fit within 6 GiB GTX 1660 VRAM.
 6. **Reduced repeated-trial verification (80 → 8 requests)**: Live repeated-trial verification used 2 questions × 2 models × 2 trials (8 requests, 1m 11s) rather than 20 × 2 × 2 (80 requests, ~10m) to conserve local compute while still proving `--trials` persistence and repeatability.
 7. **Local compute cost accounting**: Local runs have \$0.00 API charges, but non-zero local compute cost (GPU/CPU time, electricity, hardware wear), tracked via wall-clock latency and token counts.
+8. **Synchronous stdlib hybrid verification (`verifier.py`)**: Reuses Project 4's structured-verdict and disagreement concepts without importing Project 4's async/OpenRouter stack; fails closed unless 3 distinct, non-self evaluators are provided, and never treats majority/unanimous agreement as proof of correctness.
