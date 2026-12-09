@@ -24,3 +24,8 @@
 - **Deterministic (`20261209T150420Z`, `--models llama3.2:3b --limit 1`)**: `passed=True`, `escalated=False`.
 - **Independent (`20261209T150430Z`, `--models llama3.2:3b --limit 1 --evaluators qwen3:4b phi3:mini gemma2:2b`)**: `escalated=True`, `consensus=unanimous_correct`, `disagreement=False`, `ev_latency=207.1745 s`, `294` prompt / `1729` eval tokens (`qwen3:4b` 39.6846s, `phi3:mini` 86.8654s, `gemma2:2b` 80.6245s).
 - **Adaptive (`20261209T151112Z`, `synthetic_indeterminate.json`)**: `escalated=False`, `answer_correct=False` (`llama3.2:3b` returned a single number, so deterministic scoring resolved without escalation).
+
+## 2026-12-09 — Final Controlled Adaptive Escalation Acceptance
+- **Run ID**: `20261209T151913Z` (controlled synthetic candidate `"10 or 20"` for `llama3.2:3b` on `q01`, `expected="408"` → deterministic `answer_correct=None` indeterminate; escalated to 3 live evaluators).
+- **Results**: `escalated=True`, `consensus_status=unanimous_incorrect`, `disagreement=False`, `ev_latency=85.4887 s`, `303` prompt / `3129` eval tokens (`qwen3:4b`: `incorrect` `71.3832 s`; `phi3:mini`: `incorrect` `6.8557 s`; `gemma2:2b`: `incorrect` `7.2498 s`).
+- **Scope note**: This demonstrates software functionality of the adaptive escalation pathway; evaluator reliability across broader datasets remains unverified.

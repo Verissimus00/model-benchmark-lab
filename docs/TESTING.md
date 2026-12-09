@@ -1,7 +1,7 @@
 # Testing — Project 11A
 
 ## Automated Unit & Regression Tests
-- `py -3.13 -m unittest discover -s tests -v`: **16/16 passed** (zero warnings).
+- **Automated Unit & Regression Tests**: `py -3.13 -m unittest discover -s tests -v`: **16/16 passed** in `0.085s` (zero warnings).
 - Covers: all 20 answer keys (`q01`–`q20`), `scorer.py` v2.1.0 (`answer_correct`, `format_compliant`, `passed`, indeterminate `None` for conflicting numbers, negative signs, malformed responses, explanatory prose), `ollama_bridge` SHA-256, `trials=2` persistence, and simulated hybrid verification (`deterministic`, `independent`, `adaptive`, fail-closed 3-evaluator validation, disagreement, malformed/error handling, `max_escalations`).
 
 ## Live & Rescored Benchmark Results
