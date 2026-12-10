@@ -42,3 +42,36 @@
 - **Private Repository**: `https://github.com/Verissimus00/model-benchmark-lab`
 - **Verified Commit**: `2e3ed91787812ba9c4005050e2117ff2908fe6f2` (`master` synchronized with `origin/master`).
 - **Methodology**: `gh` CLI browser auth failed; direct PowerShell `git push -u origin master` via Git Credential Manager succeeded. Future backup/sync: `git push origin master`.
+
+## Comparative 5-Model Benchmark (Phase 2 Preparation)
+- **Status**: Smoke-tested and ready for full 5-model execution (awaiting approval).
+- **Suite**: `data/suites/suite_v1.json` (8 benchmarks x 20 seeded items = 160 items/model, 800 total primary requests, seed `20261210`).
+- **Blocked/Deferred**: `GPQA Diamond` (`HTTP 401 Unauthorized` on gated `Idavidrein/gpqa`); `HumanEval` (deferred per security policy).
+- **Regression Tests**: `20/20` passed (`0.103s`).
+- **Gemma 4 Smoke Test**: `8/8` requests completed in `87.85s` (`results/smoke_gemma4.jsonl`); checkpoint/resume verified (`0` requests on repeat).
+
+## Comparative 5-Model Benchmark (Phase 3 Complete)
+- **Status**: **Complete** (`800/800` requests, `0` errors, `0` timeouts, `5722.71s` / `1h 35m 23s`, `$0.00`).
+- **Artifacts**: `results/comparative_v1.jsonl`, `results/comparative_v1_summary.json`, `docs/COMPARATIVE_BENCHMARK_REPORT.md`.
+- **Regression Tests**: `20/20` passed.
+
+## Comparative Benchmark `comparative_v1` & Dashboard (December 10, 2026)
+
+- **Status:** Complete (`800/800` evaluations, `0` errors/timeouts, `5722.71s` total runtime, `$0.00` additional spend).
+- **Results:**
+  - `phi3:mini`: `96/160` (`60.0%`), `3.12s` median, `57.4 tok/s`, `7.56s/correct`
+  - `gemma2:2b`: `93/160` (`58.1%`), `2.78s` median, `68.8 tok/s`, `6.43s/correct`
+  - `llama3.2:3b`: `91/160` (`56.9%`), `2.67s` median, `66.8 tok/s`, `6.60s/correct`
+  - `gemma4:e4b-it-qat`: `84/160` (`52.5%`), `11.85s` median, `40.7 tok/s`, `21.91s/correct`
+  - `qwen3:4b`: `19/160` (`11.9%`), `12.64s` median, `50.7 tok/s`, `103.03s/correct`
+- **Deliverables:** `results/comparative_dashboard.html`, `results/comparative_scorecard.csv`, `results/comparative_report.md`, `results/comparative_v1.jsonl`, `src/benchmark_lab/dashboard.py`.
+- **Verification:** `20/20` unit tests passed (`0.148s`).
+
+### Formal Classification: Initial Benchmark Testing — Practice
+
+- **Classification:** **Initial Benchmark Testing — Practice** (not definitive model rankings or publication-quality research; the optional Scientific Research & Experimental Integrity Protocol was not activated).
+- **Purpose:** Practical benchmarking experience, infrastructure validation, comparative model assessment, and identification of methodological weaknesses.
+- **Known Methodological Limitations:**
+  - **GSM8K formatting/scoring anomaly:** Strict answer-extraction/formatting rules penalize valid reasoning when final numeric formatting deviates.
+  - **Qwen 3 thinking-mode limitations:** `qwen3:4b` emitted verbose `<think>` reasoning that consumed token budget and depressed strict-format accuracy (`11.9%`).
+- **Preserved Artifacts:** `results/comparative_v1.jsonl`, `results/comparative_dashboard.html`, `results/comparative_scorecard.csv`, `results/comparative_report.md`, and `src/benchmark_lab/dashboard.py`.

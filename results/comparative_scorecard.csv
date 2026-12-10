@@ -1,0 +1,6 @@
+model,label,evaluations,correct,accuracy_pct,ci95_low_pct,ci95_high_pct,median_latency_s,p95_latency_s,total_latency_s,tokens_per_s,tokens_per_correct,seconds_per_correct,format_compliance_pct,errors,timeouts
+phi3:mini,Phi-3 Mini,160,96,60.00,52.26,67.27,3.119,11.752,725.59,57.41,169.5,7.56,100.00,0,0
+gemma2:2b,Gemma 2 2B,160,93,58.13,50.38,65.49,2.780,8.095,597.86,68.83,135.8,6.43,100.00,0,0
+llama3.2:3b,Llama 3.2 3B,160,91,56.88,49.13,64.30,2.671,9.059,600.88,66.77,133.2,6.60,100.00,0,0
+gemma4:e4b-it-qat,Gemma 4 E4B,160,84,52.50,44.79,60.09,11.850,15.463,1840.64,40.68,692.7,21.91,100.00,0,0
+qwen3:4b,Qwen3 4B,160,19,11.88,7.74,17.80,12.636,13.098,1957.60,50.67,4059.4,103.03,100.00,0,0

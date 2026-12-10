@@ -50,3 +50,28 @@
   - `phi3:mini`: `4/5` math_correct, `2/5` format_compliant, `1/5` strict_passed, `0` indeterminate, `18.1789 s` total (`3.6358 s` mean, `4.5447 s` per math_correct), `251` prompt / `151` eval tokens.
   - `llama3.2:3b`: `1/5` math_correct, `3/5` format_compliant, `0/5` strict_passed, `0` indeterminate, `15.5773 s` total (`3.1155 s` mean, `15.5773 s` per math_correct), `302` prompt / `55` eval tokens.
   - `gemma2:2b`: `0/5` math_correct, `5/5` format_compliant, `0/5` strict_passed, `0` indeterminate, `16.1719 s` total (`3.2344 s` mean, `n/a` per math_correct), `235` prompt / `31` eval tokens.
+
+## EXP-P11-COMP-PREP: 5-Model Comparative Benchmark Preparation & Gemma 4 Smoke Test
+- **Date**: 2026-12-10
+- **Preliminary Gemma 4 Observations (Preserved)**: `gemma4:e4b-it-qat` (`ee6656371218`, `6.1 GB` download, `3.1 GB` loaded, 100% GPU, `num_ctx=4096`, `llamacpp`, `42.05–42.63 tok/s`, 3 financial runs: `12.94s`/`8.55s`/`6.26s`, `524`/`344`/`190` tokens; thinking config on latter two runs unverified).
+- **Suite Built**: `src/benchmark_lab/datasets.py` -> `data/suites/suite_v1.json` (8x20 = 160 items/model). `GPQA Diamond` blocked (`HTTP 401`), `HumanEval` deferred.
+- **Smoke Test**: `py -3.13 -m benchmark_lab.comparative --smoke --out results/smoke_gemma4.jsonl` completed `8` requests in `87.85s` (`$0.00`). Resume check executed `0` requests in `0.00s`.
+
+## EXP-P11-COMP-V1: Full 5-Model Comparative Benchmark (800 Requests)
+- **Date**: 2026-12-10
+- **Suite**: `data/suites/suite_v1.json` (SHA-256 `3391B5B98778BFA03009CCC8A5F1B16717D69907D50845FB468430A4ABA11500`, 8x20 = 160 items/model).
+- **Runtime & Spend**: `5722.71s` (`1h 35m 23s`), `$0.00`, `0` errors, `0` timeouts.
+- **Results**: `phi3:mini` `96/160 (60.0%)`, `gemma2:2b` `93/160 (58.1%)`, `llama3.2:3b` `91/160 (56.9%)`, `gemma4:e4b-it-qat` `84/160 (52.5%)`, `qwen3:4b` `19/160 (11.9%)`.
+- **Report**: `docs/COMPARATIVE_BENCHMARK_REPORT.md` & `results/comparative_v1_summary.json`.
+
+## Experiment: `comparative_v1` 800-Request 5-Model Benchmark (December 10, 2026)
+
+- **Command:** `py -3.13 -m benchmark_lab.comparative --out results/comparative_v1.jsonl`
+- **Dashboard generation:** `py -3.13 -m benchmark_lab.dashboard`
+- **Outcome:** `800/800` evaluations completed in `5722.71s` with `0` errors/timeouts. `phi3:mini` led accuracy (`60.0%`), `llama3.2:3b` led median latency (`2.67s`), and `gemma2:2b` led efficiency (`6.43s/correct`). `qwen3:4b` scored `11.9%` due to verbose reasoning output.
+- **Limitations:** 20-item per-category sampling (`160` items/model) is not equivalent to full official benchmark suites; published reference scores are contextual only.
+
+### Classification & Methodological Notes (`comparative_v1`)
+
+- **Classification:** **Initial Benchmark Testing — Practice** (Scientific Research & Experimental Integrity Protocol not activated; results are not definitive model rankings).
+- **GSM8K formatting/scoring anomaly & Qwen 3 thinking-mode limitations:** Recorded as key methodological findings for future harness iterations.
