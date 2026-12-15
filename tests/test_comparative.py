@@ -39,6 +39,15 @@ class TestComparativeScoringAndCheckpoint(unittest.TestCase):
             keys = load_completed_keys(p)
             self.assertEqual(keys, {("gemma4:e4b-it-qat", "gsm8k_00")})
 
+    def test_gsm8k_final_answer_scoring(self) -> None:
+        item = {"scoring_rule": "numeric_final_answer", "expected": "48"}
+        res = score_item(
+            item,
+            "Number of schools: 4\n*   Total people: $12 \\times 4 = 48$ people\n\nFinal Answer: 48",
+        )
+        self.assertTrue(res["correct"])
+        self.assertTrue(res["format_ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

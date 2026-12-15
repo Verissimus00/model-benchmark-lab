@@ -46,3 +46,14 @@ All **800** scheduled primary inference requests (5 models x 160 items across 8 
 - `gsm8k` scored `0/20` across all models due to strict `Final Answer: <number>` formatting + 512-token budget.
 - `GPQA Diamond` (`HTTP 401`) and `HumanEval` (security policy) were excluded.
 - **Reproducibility**: `data/suites/suite_v1.json` (SHA-256 `3391B5B98778BFA03009CCC8A5F1B16717D69907D50845FB468430A4ABA11500`), raw trials in `results/comparative_v1.jsonl`, summary in `results/comparative_v1_summary.json`.
+
+
+## 6. Project 11A — GSM8K Scoring Closeout (`2026-12-10`)
+- **Root cause:** `gsm8k` items in `comparative_v1` scored `0/20` across all models because `math_final_answer` in `src/benchmark_lab/scorer.py` required the entire response to match `_STRICT_NUMBER_RE`, marking step-by-step responses ending in `Final Answer: <number>` as `format_compliant=False` and `passed=False` (e.g., `gemma4:e4b-it-qat` on `gsm8k_01`: `answer_correct=True`, `format_compliant=False`, `passed=False`).
+- **Fix & test:** Updated `math_final_answer` in `src/benchmark_lab/scorer.py` to accept explicit `Final Answer: <number>` endings as `format_compliant=True` and added `test_gsm8k_final_answer_scoring` in `tests/test_comparative.py` (`py -3.13 -m unittest discover -s tests -v`: **21/21** passing).
+- **Offline GSM8K rescore (100 saved responses; original files preserved):**
+  - `gemma2:2b`: `0/20` → `12/20` correct (`19/20` format_ok)
+  - `gemma4:e4b-it-qat`: `0/20` → `5/20` correct (`5/20` format_ok)
+  - `llama3.2:3b`: `0/20` → `13/20` correct (`20/20` format_ok)
+  - `phi3:mini`: `0/20` → `12/20` correct (`15/20` format_ok)
+  - `qwen3:4b`: `0/20` → `3/20` correct (`3/20` format_ok)

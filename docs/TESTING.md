@@ -14,3 +14,9 @@
 - **Repeated-Trial Verification (`20261209T143234Z`, `--limit 2 --trials 2`)**:
   - `llama3.2:3b`: 4/4 (100.00%), 0 errors, mean 3.0593 s, median 2.3285 s, cold-start load 3.0943 s, 156 prompt / 8 eval tokens.
   - `qwen3:4b`: 4/4 (100.00%), 0 errors, mean 13.5380 s, median 12.6364 s, cold-start load 4.3327 s, 106 prompt / 2142 eval tokens.
+
+
+## Project 11A — GSM8K Scoring Closeout (`2026-12-10`)
+- **Reproduced failure:** `comparative.score_item` on saved `gsm8k_01` (`gemma4:e4b-it-qat`, ending with `Final Answer: 48`) returned `correct=False, format_ok=False` because `math_final_answer` in `src/benchmark_lab/scorer.py` required `_STRICT_NUMBER_RE.fullmatch` on the full response (`answer_correct=True`, `format_compliant=False`, `passed=False`).
+- **Change:** Updated `math_final_answer` in `src/benchmark_lab/scorer.py` to treat an explicit `Final Answer: <number>` ending as `format_compliant=True`, and added `test_gsm8k_final_answer_scoring` in `tests/test_comparative.py`.
+- **Verified test run:** `py -3.13 -m unittest discover -s tests -v` → **21 tests passed** (`OK`).

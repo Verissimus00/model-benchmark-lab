@@ -119,7 +119,11 @@ def score_answer(actual: str, expected: str, rule: str) -> ScoreResult:
         if not isinstance(actual, str) or not actual.strip():
             return ScoreResult(False, False, False, "", norm_expected, rule)
         cleaned = actual.strip().rstrip(".,!?;:")
-        format_compliant = bool(_STRICT_NUMBER_RE.fullmatch(cleaned))
+        markdown_free = re.sub(r"[*_`]+", "", actual.strip())
+        has_final_answer_label = bool(
+            re.search(rf"(?:^|\n)\s*final\s+answer\s*:\s*\$?{_NUM_PAT}\s*[.!]?$", markdown_free, re.IGNORECASE)
+        )
+        format_compliant = bool(_STRICT_NUMBER_RE.fullmatch(cleaned)) or has_final_answer_label
         norm_actual = extract_math_final_answer(actual)
         if norm_actual is None or not norm_expected:
             return ScoreResult(False, None, format_compliant, "", norm_expected, rule)

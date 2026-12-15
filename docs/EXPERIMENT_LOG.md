@@ -75,3 +75,15 @@
 
 - **Classification:** **Initial Benchmark Testing — Practice** (Scientific Research & Experimental Integrity Protocol not activated; results are not definitive model rankings).
 - **GSM8K formatting/scoring anomaly & Qwen 3 thinking-mode limitations:** Recorded as key methodological findings for future harness iterations.
+
+
+### Project 11A — GSM8K Scoring Closeout (`2026-12-10`)
+- **Reproduction:** Scoring the saved `gemma4:e4b-it-qat` response for `gsm8k_01` in `results/comparative_v1.jsonl` against `data/suites/suite_v1.json` (`expected="48"`, `scoring_rule="numeric_final_answer"`) via `comparative.score_item` returned `{"correct": False, "format_ok": False, "reason": "scored"}`, even though the response ended with `Final Answer: 48`.
+- **Root cause:** In `src/benchmark_lab/scorer.py` (`score_answer`, rule `math_final_answer`), `format_compliant` checked `_STRICT_NUMBER_RE.fullmatch(cleaned)` on the entire response rather than allowing an explicit `Final Answer: <number>` ending. Consequently, `answer_correct` was `True`, but `format_compliant` and `passed` were `False`, and `comparative.score_item` mapped `res.passed` to `correct`.
+- **Fix & verification:** Updated `math_final_answer` in `src/benchmark_lab/scorer.py` so `format_compliant` accepts an explicit `Final Answer: <number>` ending (in addition to bare numbers), and added `test_gsm8k_final_answer_scoring` in `tests/test_comparative.py`. Verified `py -3.13 -m unittest discover -s tests -v` passes all **21 tests**.
+- **Offline rescore of 100 saved GSM8K responses** (original benchmark files preserved):
+  - `gemma2:2b`: `0/20` correct (`0/20` format_ok) → `12/20` correct (`19/20` format_ok)
+  - `gemma4:e4b-it-qat`: `0/20` correct (`0/20` format_ok) → `5/20` correct (`5/20` format_ok)
+  - `llama3.2:3b`: `0/20` correct (`0/20` format_ok) → `13/20` correct (`20/20` format_ok)
+  - `phi3:mini`: `0/20` correct (`0/20` format_ok) → `12/20` correct (`15/20` format_ok)
+  - `qwen3:4b`: `0/20` correct (`0/20` format_ok) → `3/20` correct (`3/20` format_ok)
