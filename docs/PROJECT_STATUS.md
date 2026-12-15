@@ -5,7 +5,7 @@
 - **Installed Ollama Models**: `llama3.2:3b`, `qwen3:4b`, `phi3:mini` (2.2 GB), `gemma2:2b` (1.6 GB).
 
 ## Verified Environment
-- **Python**: `3.13` (`C:\Users\Owner\AppData\Local\Programs\Python\Python313\python.exe`; invoke via `py -3.13` because `python` on `PATH` resolves to Python 3.8).
+- **Python**: `3.13` (`%LOCALAPPDATA%\Programs\Python\Python313\python.exe`; invoke via `py -3.13` because `python` on `PATH` resolves to Python 3.8).
 - **Ollama**: `0.40.21` on `http://localhost:11434`, with `llama3.2:3b` and `qwen3:4b`.
 - **Hardware**: AMD Ryzen 7 2700 (8 cores / 16 logical), 31.9 GB RAM, NVIDIA GeForce GTX 1660 (6144 MiB VRAM).
 
